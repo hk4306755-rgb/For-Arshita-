@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Arshita ❤️ Happy New Year 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1b0b3a;--plum:#3a1361;--rose:#ff4d8d;--gold:#ffd166;--mint:#7ef2d0;--white:#fff6fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Quicksand,sans-serif;font-weight:500;color:var(--white);text-align:center;background:linear-gradient(var(--night),var(--plum)) fixed;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;line-height:1.35}
+h1{font-size:clamp(2.6rem,11vw,5rem);color:var(--gold);text-shadow:0 0 24px var(--rose)}
+h2{font-size:clamp(1.6rem,6vw,2.4rem);margin-bottom:18px}
+section{padding:56px 18px;max-width:720px;margin:auto}
+button{font:700 1.05rem Quicksand,sans-serif;border:0;border-radius:99px;padding:14px 28px;background:var(--rose);color:#fff;cursor:pointer;box-shadow:0 6px 22px #ff4d8d88}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#intro{position:fixed;inset:0;z-index:4;background:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px}
+#gift{font-size:8rem;background:none;box-shadow:none;animation:wiggle 1.2s infinite}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg) scale(1.1)}80%{transform:rotate(14deg) scale(1.1)}90%{transform:rotate(-8deg)}}
+#main{display:none}
+.beat{display:inline-block;animation:beat 1s infinite}
+@keyframes beat{15%{transform:scale(1.35)}30%{transform:scale(1)}}
+#count{font-size:1.5rem;font-weight:700;color:var(--mint);margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.card{height:150px;perspective:700px;background:none;box-shadow:none;padding:0}
+.in{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.card.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;border-radius:20px;padding:12px;font-size:2.6rem;background:var(--rose)}
+.back{transform:rotateY(180deg);background:var(--white);color:var(--night);font-size:1rem}
+#balloons button{background:none;box-shadow:none;font-size:3.4rem;padding:6px;animation:float 2.4s ease-in-out infinite}
+#balloons button:nth-child(even){animation-delay:-1.2s}
+@keyframes float{50%{transform:translateY(-16px)}}
+#msg{min-height:3em;font-size:1.25rem;color:var(--gold);margin-top:14px}
+#ask{min-height:330px}
+#yes,#no{margin:8px;transition:transform .25s}
+#no{background:#6b5a8e;box-shadow:none}
+#letter{background:var(--white);color:var(--night);border-radius:16px;padding:26px;min-height:260px;white-space:pre-wrap;text-align:left;line-height:1.8;margin-top:20px}
+.heart{position:fixed;bottom:-40px;pointer-events:none;animation:rise 6s linear forwards;z-index:3}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<div id="intro">
+  <h2>Baby, I have something for you</h2>
+  <button id="gift" aria-label="Open your gift">🎁</button>
+  <p>Tap the gift to open it</p>
+</div>
+
+<main id="main">
+  <section>
+    <h1>Happy New Year,<br>Arshita <span class="beat">❤️</span></h1>
+    <p id="count"></p>
+    <p>Scroll down, baby. There’s more.</p>
+  </section>
+
+  <section>
+    <h2>Tap each card</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>Pop my balloons</h2>
+    <div id="balloons"></div>
+    <p id="msg" aria-live="polite">Each one is hiding a promise</p>
+  </section>
+
+  <section id="ask">
+    <h2 id="q">Will you be mine in 2027 too?</h2>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+  </section>
+
+  <section>
+    <h2>One last thing</h2>
+    <button id="open">Open my letter 💌</button>
+    <div id="letter" hidden></div>
+  </section>
+</main>
+
+<script>
+// ✏️ EDIT YOUR WORDS HERE
+const reasons = [
+  ["😊","Your smile can fix my worst day."],
+  ["🗣️","I could listen to you talk for hours."],
+  ["🤗","With you, I feel at home."],
+  ["✨","You make ordinary days feel special."]
+];
+const promises = [
+  "I promise more time together 🕰️",
+  "I promise to listen, even when we argue 🤝",
+  "I promise snacks when you’re grumpy 🍫",
+  "I promise to cheer for your dreams 🌟",
+  "I promise to choose you every day ❤️"
+];
+const letter = `My baby Arshita,
+
+Another year is here, and the best part of my life is still you.
+
+Thank you for your love, your patience and your beautiful heart. In 2027 I want more laughs, more memories and more of us.
+
+Happy New Year, my love.
+Forever yours ❤️`;
+
+const $ = id => document.getElementById(id);
+const canvas = $("sky"), ctx = canvas.getContext("2d");
+let bits = [];
+function size(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+size(); addEventListener("resize", size);
+
+function boom(x = Math.random()*innerWidth, y = Math.random()*innerHeight*0.6){
+  const color = `hsl(${Math.random()*360},100%,68%)`;
+  for(let i=0;i<60;i++){
+    const a = Math.random()*Math.PI*2, s = Math.random()*5+1;
+    bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color});
+  }
+}
+(function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  bits = bits.filter(p => p.life > 0);
+  for(const p of bits){
+    p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.014;
+    ctx.globalAlpha = Math.max(p.life,0); ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x,p.y,2.6,0,7); ctx.fill();
+  }
+  requestAnimationFrame(draw);
+})();
+
+function heart(){
+  const h = document.createElement("span");
+  h.className = "heart";
+  h.textContent = ["❤️","💖","💕","🌸","✨"][Math.random()*5|0];
+  h.style.left = Math.random()*95 + "vw";
+  h.style.fontSize = 14 + Math.random()*22 + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}
+function party(n){ for(let i=0;i<n;i++) setTimeout(() => boom(), i*250); }
+
+$("gift").onclick = () => {
+  $("intro").style.display = "none";
+  $("main").style.display = "block";
+  party(10);
+  setInterval(heart, 450);
+  setInterval(boom, 2500);
+};
+addEventListener("click", e => { if(e.clientX || e.clientY) boom(e.clientX, e.clientY); });
+
+const newYear = new Date(2027,0,1);
+let celebrated = Date.now() >= newYear;
+function tick(){
+  const left = Math.floor((newYear - Date.now())/1000);
+  if(left <= 0){
+    $("count").textContent = "🎉 Welcome to 2027, my love! 🎉";
+    if(!celebrated){ celebrated = true; party(25); }
+    return;
+  }
+  const h = Math.floor(left/3600), m = Math.floor(left/60)%60, s = left%60;
+  $("count").textContent = `2027 arrives in ${h}h ${m}m ${s}s ⏳`;
+}
+tick(); setInterval(tick, 1000);
+
+reasons.forEach(([icon,text]) => {
+  const b = document.createElement("button");
+  b.className = "card";
+  b.innerHTML = `<span class="in"><span class="face">${icon}</span><span class="face back">${text}</span></span>`;
+  b.onclick = () => b.classList.toggle("on");
+  $("cards").appendChild(b);
+});
+
+let popped = 0;
+promises.forEach(text => {
+  const b = document.createElement("button");
+  b.textContent = "🎈";
+  b.setAttribute("aria-label","Pop balloon");
+  b.onclick = () => {
+    b.textContent = "💥"; b.disabled = true; b.style.animation = "none";
+    $("msg").textContent = text;
+    if(++popped === promises.length) party(8);
+  };
+  $("balloons").appendChild(b);
+});
+
+let dodges = 0;
+function dodge(){
+  dodges++;
+  const x = (Math.random()-0.5)*Math.min(innerWidth-160,400);
+  const y = Math.random()*120;
+  $("no").style.transform = `translate(${x}px,${y}px)`;
+  $("no").textContent = ["Are you sure? 🥺","Catch me 😜","Not allowed 🙅","Try Yes 👉👈"][dodges%4];
+  $("yes").style.transform = `scale(${1 + Math.min(dodges,6)*0.1})`;
+}
+$("no").onpointerenter = dodge;
+$("no").onclick = dodge;
+$("yes").onclick = () => {
+  $("q").textContent = "Yayyy! I love you, baby 😘";
+  $("no").hidden = true;
+  party(20);
+};
+
+$("open").onclick = () => {
+  $("open").hidden = true;
+  $("letter").hidden = false;
+  const chars = Array.from(letter);
+  let i = 0;
+  const t = setInterval(() => {
+    $("letter").textContent += chars[i++];
+    if(i >= chars.length){ clearInterval(t); party(8); }
+  }, 40);
+};
+</script>
+</body>
+</html>
